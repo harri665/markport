@@ -93,7 +93,7 @@ const CONFIG_SKIP = ['workspace.json', 'workspace-mobile.json'];
 const COMMUNITY = CONFIG + '/community-plugins.json';
 // Markport's own plugins, served to every server vault from the repo. The
 // server's /api/fs/tree adds any others it serves the same way.
-const SYSTEM_PLUGINS_FALLBACK = ['markport-clipper', 'markport-root-folder', 'markport-share', 'obsidian-web-layout'];
+const SYSTEM_PLUGINS_FALLBACK = ['markport-clipper', 'markport-glass', 'markport-root-folder', 'markport-share', 'obsidian-web-layout'];
 
 // Synced with every link that covers the whole vault, even with "Sync
 // settings and plugins" off: the image library's shared state (tags, notes,

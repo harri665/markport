@@ -1,0 +1,9 @@
+{
+  "id": "markport-glass",
+  "name": "Markport - Glass",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "A see-through window in the browser, like Obsidian's translucent window on the desktop: a blurred wallpaper behind the sidebars that stays put when you move the window, and frosted menus and popups.",
+  "author": "Markport",
+  "isDesktopOnly": false
+}

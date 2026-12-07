@@ -1,0 +1,59 @@
+/* Markport - Glass. See main.js for how it works. */
+
+/* The "desktop": a blurred wallpaper the size of the screen, behind the app.
+   main.js sets its size and shifts it by the window's position. */
+.mp-glass-wallpaper {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+.mp-glass-wallpaper.is-shown { display: block; }
+/* Browsers without canvas filters blur the layer itself. */
+.mp-glass-wallpaper.is-css-blur { filter: blur(var(--mp-glass-blur)) saturate(1.7); }
+
+/* Obsidian's own translucency CSS does the rest once body has is-translucent,
+   and so do a theme's .is-translucent rules. This only sets the tint once the
+   user has picked one, and dims the glass in the background. The extra
+   classes outrank a theme's body.is-translucent.theme-dark. */
+body.mp-glass.mp-glass-tinted.is-translucent {
+  --workspace-background-translucent: rgba(var(--mono-rgb-0), var(--mp-glass-tint));
+}
+body.mp-glass.mp-glass-inactive.is-translucent {
+  --workspace-background-translucent: rgba(var(--mono-rgb-0), max(var(--mp-glass-tint, 0.6), 0.88));
+}
+body.mp-glass .app-container,
+body.mp-glass .titlebar {
+  transition: background-color 200ms ease;
+}
+
+/* Floating surfaces: real glass over the page. */
+body.mp-glass-popups .menu {
+  background-color: color-mix(in srgb, var(--menu-background) 72%, transparent);
+}
+body.mp-glass-popups .modal {
+  background-color: color-mix(in srgb, var(--modal-background) 80%, transparent);
+}
+body.mp-glass-popups .prompt {
+  background-color: color-mix(in srgb, var(--prompt-background) 72%, transparent);
+}
+body.mp-glass-popups .suggestion-container {
+  background-color: color-mix(in srgb, var(--suggestion-background) 72%, transparent);
+}
+body.mp-glass-popups .popover.hover-popover {
+  background-color: color-mix(in srgb, var(--background-primary) 80%, transparent);
+}
+body.mp-glass-popups :is(.menu, .modal, .prompt, .suggestion-container, .popover.hover-popover) {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  /* A thin light edge along the top, where the glass catches the light. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-l);
+}
+.theme-light.mp-glass-popups :is(.menu, .modal, .prompt, .suggestion-container, .popover.hover-popover) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), var(--shadow-l);
+}
